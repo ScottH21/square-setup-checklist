@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Account Setup Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f7f7f6;
+    --bg-teal: #E1F5EE;
+    --border: rgba(0,0,0,0.12);
+    --border-md: rgba(0,0,0,0.2);
+    --text: #1a1a1a;
+    --text-muted: #6b6b6a;
+    --text-hint: #9b9b99;
+    --teal: #1D9E75;
+    --teal-dark: #0F6E56;
+    --teal-border: #9FE1CB;
+    --amber-bg: #FAEEDA;
+    --amber-text: #854F0B;
+    --blue-bg: #E6F1FB;
+    --blue-text: #185FA5;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c;
+      --bg-secondary: #2a2a28;
+      --bg-teal: #04342C;
+      --border: rgba(255,255,255,0.1);
+      --border-md: rgba(255,255,255,0.18);
+      --text: #f0efeb;
+      --text-muted: #a8a8a4;
+      --text-hint: #6b6b68;
+      --teal: #5DCAA5;
+      --teal-dark: #9FE1CB;
+      --teal-border: #085041;
+      --amber-bg: #412402;
+      --amber-text: #FAC775;
+      --blue-bg: #042C53;
+      --blue-text: #B5D4F4;
+    }
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+
+  .square-logo {
+    width: 36px;
+    height: 36px;
+    background: var(--text);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .square-logo svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--bg);
+  }
+
+  .top-bar-text h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .top-bar-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .progress-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-label span:first-child {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .progress-label span:last-child {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .bar-bg {
+    background: var(--bg-secondary);
+    border-radius: 99px;
+    height: 7px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--teal);
+    transition: width 0.4s ease;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 1px;
+  }
+
+  .section {
+    margin-bottom: 10px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 0.5px solid var(--border);
+    background: var(--bg);
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .section-header:hover {
+    background: var(--bg-secondary);
+  }
+
+  .section-header.open {
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom-color: transparent;
+  }
+
+  .section-icon {
+    font-size: 18px;
+    color: var(--text-muted);
+    width: 22px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .section-badge {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+
+  .badge-done {
+    background: var(--bg-teal);
+    color: var(--teal-dark);
+  }
+
+  .badge-pending {
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+  }
+
+  .chevron {
+    font-size: 15px;
+    color: var(--text-hint);
+    transition: transform 0.2s;
+  }
+
+  .chevron.open {
+    transform: rotate(180deg);
+  }
+
+  .items-list {
+    border: 0.5px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .item:last-child {
+    border-bottom: none;
+  }
+
+  .item:hover {
+    background: var(--bg-secondary);
+  }
+
+  .item.checked {
+    opacity: 0.6;
+  }
+
+  .check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .check-circle.checked {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  .check-circle i {
+    font-size: 13px;
+    color: white;
+    display: none;
+  }
+
+  .check-circle.checked i {
+    display: block;
+  }
+
+  .item-body { flex: 1; }
+
+  .item-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+
+  .item.checked .item-label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .item-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+
+  .tag-optional { background: var(--amber-bg); color: var(--amber-text); }
+  .tag-pro { background: var(--blue-bg); color: var(--blue-text); }
+  .tag-note { background: var(--bg-secondary); color: var(--text-muted); border: 0.5px solid var(--border); }
+
+  .done-banner {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--teal-border);
+    background: var(--bg-teal);
+    margin-top: 1.25rem;
+  }
+
+  .done-banner.show { display: block; }
+
+  .done-banner i {
+    font-size: 36px;
+    color: var(--teal);
+  }
+
+  .done-banner h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin: 8px 0 4px;
+  }
+
+  .done-banner p {
+    font-size: 14px;
+    color: var(--teal-dark);
+    opacity: 0.85;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 12px;
+    color: var(--text-hint);
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="top-bar">
+    <div class="square-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <rect x="8" y="8" width="8" height="8" rx="1" fill="currentColor" style="fill:var(--bg-secondary)"/>
+      </svg>
+    </div>
+    <div class="top-bar-text">
+      <h1>Account setup checklist</h1>
+      <p>squareup.com/login → Settings → Account &amp; Settings</p>
+    </div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-label">
+      <span>Overall progress</span>
+      <span id="pct-label">0%</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="pbar" style="width:0%"></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="done-count">0</div><div class="stat-label">Done</div></div>
+      <div class="stat"><div class="stat-num" id="left-count">15</div><div class="stat-label">Remaining</div></div>
+      <div class="stat"><div class="stat-num" id="total-count">15</div><div class="stat-label">Total</div></div>
+    </div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="done-banner" id="done-banner">
+    <i class="ti ti-circle-check"></i>
+    <h2>Setup complete!</h2>
+    <p>Your Square account is fully configured and ready to go.</p>
+  </div>
+
+  <div class="footer">Square Account &amp; Settings Checklist &nbsp;·&nbsp; Click any item to mark complete</div>
+</div>
+
+<script>
+const sections = [
+  {
+    id: "security", icon: "ti-shield-lock", title: "Sign-in & security",
+    items: [
+      { id: "passcode", label: "Create POS passcode", desc: "Settings → Personal Information → Sign in & security. This passcode grants full POS access." },
+      { id: "2fa", label: "Enable two-step verification", desc: "Personal Information → Two-step verification. Add your phone number for increased sign-in security." }
+    ]
+  },
+  {
+    id: "business", icon: "ti-building-store", title: "My business",
+    items: [
+      { id: "bizname", label: "Set business name & logo", desc: "My Business → About. This is the name customers will see on their bank statements." },
+      { id: "reps", label: "Add authorized representatives", desc: "My Business → Security. Persons designated with limited access to account info and transaction details.", tag: "optional" },
+      { id: "locations", label: "Configure location & business hours", desc: "My Business → Locations. Tap the business name to edit. Business hours tie directly to check settlement." },
+      { id: "branding", label: "Upload branding assets", desc: "Upload your logo and branding for all Square products within the Location details." }
+    ]
+  },
+  {
+    id: "payments", icon: "ti-credit-card", title: "Payments & taxes",
+    items: [
+      { id: "subs", label: "Update subscription payment info", desc: "Pricing & subscriptions: update payment for Square Restaurants, Retail, Loyalty, Marketing etc." },
+      { id: "receipts", label: "Configure receipts", desc: "Payments → Receipts. Confirm business name, branding, and address. Add return/exchange policy if applicable." },
+      { id: "tax", label: "Add sales tax rates", desc: "Payments → Sales taxes. Create additional rates per location if tax varies. Optionally add a service charge.", tag: "optional" },
+      { id: "settlement", label: "Set check settlement to end of working day", desc: "Payments → Check settlement. Review your reporting day to ensure checks settle on time consistently." }
+    ]
+  },
+  {
+    id: "banking", icon: "ti-building-bank", title: "Banking",
+    items: [
+      { id: "bank", label: "Add bank account", desc: "Banking → Bank accounts. Must be added before transfer settings can be edited." },
+      { id: "transfer", label: "Set deposit schedule & cutoff time", desc: "Banking → Transfer. Customize your deposit cutoff if your business closes later than the default.", tag: "note" }
+    ]
+  },
+  {
+    id: "notifications", icon: "ti-bell", title: "Notifications & tax forms",
+    items: [
+      { id: "notif", label: "Set notification preferences", desc: "Notifications → Account, Invoices, Staff. Uncheck 'Per Payment' under Transactional Emails.", tag: "pro" },
+      { id: "outages", label: "Add outage alert contacts", desc: "Notifications → Outages. Add all contacts who should receive Square outage alerts." },
+      { id: "taxid", label: "Add taxpayer ID number", desc: "Tax Forms: add your Tax ID. All income processed through this account is filed under this number." }
+    ]
+  }
+];
+
+const TOTAL = sections.reduce((a, s) => a + s.items.length, 0);
+const state = {};
+sections.forEach(s => s.items.forEach(i => state[i.id] = false));
+document.getElementById('total-count').textContent = TOTAL;
+document.getElementById('left-count').textContent = TOTAL;
+
+let openId = "security";
+
+function tagHTML(tag) {
+  if (!tag) return '';
+  const map = {
+    optional: ['tag-optional', 'optional'],
+    note: ['tag-note', 'requires verified bank first'],
+    pro: ['tag-pro', 'pro tip']
+  };
+  const [cls, label] = map[tag] || ['tag-note', tag];
+  return `<span class="tag ${cls}">${label}</span>`;
+}
+
+function render() {
+  const done = Object.values(state).filter(Boolean).length;
+  const pct = Math.round((done / TOTAL) * 100);
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('left-count').textContent = TOTAL - done;
+  document.getElementById('pct-label').textContent = pct + '%';
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('done-banner').className = 'done-banner' + (done === TOTAL ? ' show' : '');
+
+  const container = document.getElementById('sections');
+  container.innerHTML = '';
+
+  sections.forEach(section => {
+    const doneCount = section.items.filter(i => state[i.id]).length;
+    const allDone = doneCount === section.items.length;
+    const isOpen = openId === section.id;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'section';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header' + (isOpen ? ' open' : '');
+    hdr.setAttribute('role', 'button');
+    hdr.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hdr.innerHTML = `
+      <i class="ti ${section.icon} section-icon" aria-hidden="true"></i>
+      <span class="section-title">${section.title}</span>
+      <span class="section-badge ${allDone ? 'badge-done' : 'badge-pending'}">${doneCount}/${section.items.length}</span>
+      <i class="ti ti-chevron-down chevron ${isOpen ? 'open' : ''}" aria-hidden="true"></i>
+    `;
+    hdr.addEventListener('click', () => { openId = isOpen ? null : section.id; render(); });
+    wrap.appendChild(hdr);
+
+    if (isOpen) {
+      const list = document.createElement('div');
+      list.className = 'items-list';
+      section.items.forEach(item => {
+        const checked = state[item.id];
+        const row = document.createElement('div');
+        row.className = 'item' + (checked ? ' checked' : '');
+        row.setAttribute('role', 'checkbox');
+        row.setAttribute('aria-checked', checked ? 'true' : 'false');
+        row.setAttribute('tabindex', '0');
+        row.innerHTML = `
+          <div class="check-circle ${checked ? 'checked' : ''}"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div class="item-body">
+            <div class="item-label">${item.label}</div>
+            <div class="item-desc">${item.desc}</div>
+            ${tagHTML(item.tag)}
+          </div>
+        `;
+        const toggle = () => { state[item.id] = !state[item.id]; render(); };
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+        list.appendChild(row);
+      });
+      wrap.appendChild(list);
+    }
+
+    container.appendChild(wrap);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
